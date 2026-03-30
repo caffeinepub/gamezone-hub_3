@@ -1,0 +1,166 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Satoshi:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark gaming palette – always dark */
+    --background: 0.11 0.015 252;
+    --foreground: 0.97 0.008 228;
+    --card: 0.16 0.025 248;
+    --card-foreground: 0.97 0.008 228;
+    --popover: 0.19 0.028 248;
+    --popover-foreground: 0.97 0.008 228;
+    --primary: 0.8 0.13 178;
+    --primary-foreground: 0.11 0.015 252;
+    --secondary: 0.58 0.22 272;
+    --secondary-foreground: 0.97 0.008 228;
+    --muted: 0.22 0.025 248;
+    --muted-foreground: 0.74 0.015 228;
+    --accent: 0.62 0.25 340;
+    --accent-foreground: 0.97 0.008 228;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.97 0.008 228;
+    --border: 0.28 0.03 248;
+    --input: 0.22 0.025 248;
+    --ring: 0.8 0.13 178;
+    --chart-1: 0.8 0.13 178;
+    --chart-2: 0.58 0.22 272;
+    --chart-3: 0.62 0.25 340;
+    --chart-4: 0.85 0.18 92;
+    --chart-5: 0.72 0.19 230;
+    --sidebar: 0.14 0.02 252;
+    --sidebar-foreground: 0.97 0.008 228;
+    --sidebar-primary: 0.8 0.13 178;
+    --sidebar-primary-foreground: 0.11 0.015 252;
+    --sidebar-accent: 0.22 0.025 248;
+    --sidebar-accent-foreground: 0.97 0.008 228;
+    --sidebar-border: 0.28 0.03 248;
+    --sidebar-ring: 0.8 0.13 178;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .gaming-card {
+    @apply rounded-xl border border-border bg-card shadow-lg transition-all duration-300;
+  }
+
+  .neon-text {
+    color: oklch(var(--primary));
+    text-shadow: 0 0 20px oklch(var(--primary) / 0.6), 0 0 40px
+      oklch(var(--primary) / 0.3);
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--secondary)),
+      oklch(var(--accent))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .play-btn {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--secondary))
+    );
+    @apply text-white font-bold rounded-lg px-5 py-2.5 transition-all duration-200 hover:opacity-90 hover:scale-105 active:scale-95;
+  }
+
+  .chess-square-light {
+    background-color: oklch(0.27 0.03 248);
+  }
+
+  .chess-square-dark {
+    background-color: oklch(0.2 0.025 252);
+  }
+
+  .chess-square-selected {
+    background-color: oklch(0.8 0.13 178 / 0.45);
+  }
+
+  .chess-square-legal {
+    background-color: oklch(0.8 0.13 178 / 0.25);
+  }
+
+  .chess-square-lastmove {
+    background-color: oklch(0.85 0.18 92 / 0.3);
+  }
+
+  .chess-square-check {
+    background-color: oklch(0.62 0.22 25 / 0.45);
+  }
+
+  .tile-2 {
+    background: oklch(0.24 0.028 248);
+    color: oklch(0.97 0.008 228);
+  }
+  .tile-4 {
+    background: oklch(0.3 0.05 220);
+    color: oklch(0.97 0.008 228);
+  }
+  .tile-8 {
+    background: oklch(0.52 0.15 195);
+    color: oklch(0.11 0.015 252);
+  }
+  .tile-16 {
+    background: oklch(0.6 0.17 185);
+    color: oklch(0.11 0.015 252);
+  }
+  .tile-32 {
+    background: oklch(0.68 0.18 178);
+    color: oklch(0.11 0.015 252);
+  }
+  .tile-64 {
+    background: oklch(0.75 0.16 168);
+    color: oklch(0.11 0.015 252);
+  }
+  .tile-128 {
+    background: oklch(0.78 0.22 272);
+    color: oklch(0.97 0.008 228);
+  }
+  .tile-256 {
+    background: oklch(0.7 0.24 272);
+    color: oklch(0.97 0.008 228);
+  }
+  .tile-512 {
+    background: oklch(0.62 0.25 310);
+    color: oklch(0.97 0.008 228);
+  }
+  .tile-1024 {
+    background: oklch(0.62 0.25 340);
+    color: oklch(0.97 0.008 228);
+  }
+  .tile-2048 {
+    background: oklch(0.85 0.2 90);
+    color: oklch(0.11 0.015 252);
+  }
+  .tile-big {
+    background: oklch(0.55 0.2 40);
+    color: oklch(0.97 0.008 228);
+  }
+}
